@@ -1084,5 +1084,28 @@ nav a {
     box-sizing: border-box;
   }
 
+  
+}
 
+.election-switcher {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.election-switcher button {
+  padding: 9px 16px;
+  border: 1px solid #0f172a;
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.election-switcher button[aria-pressed="true"] {
+  background: #0f172a;
+  color: white;
 }

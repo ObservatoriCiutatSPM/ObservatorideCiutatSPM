@@ -33,9 +33,30 @@ prevBtn.addEventListener('click', () => {
 
 // --- POWER BI VIEWER ---
 
-const cards = document.querySelectorAll(".card, .featured-card[data-src], .link-card[data-src]");
+const cards = document.querySelectorAll(".card, .featured-card[data-src], .link-card[data-src], [data-election-open]");
 const viewer = document.getElementById("dashboard-viewer");
 const frame = document.getElementById("dashboard-frame");
+const electionSwitcher = document.getElementById("election-switcher");
+const electionButtons = electionSwitcher.querySelectorAll("button[data-election]");
+
+function mostrarEleccio(tipus) {
+  const button = electionSwitcher.querySelector(`[data-election="${tipus}"]`);
+  if (!button) return;
+
+  electionSwitcher.classList.remove("hidden");
+
+  electionButtons.forEach((opcio) => {
+    opcio.setAttribute("aria-pressed", String(opcio === button));
+  });
+
+  if (frame.getAttribute("src") !== button.dataset.src) {
+    frame.src = button.dataset.src;
+  }
+}
+
+electionButtons.forEach((button) => {
+  button.addEventListener("click", () => mostrarEleccio(button.dataset.election));
+});
 
 const rotateMessage = document.getElementById("rotate-message");
 
@@ -73,9 +94,12 @@ cards.forEach(card => {
 
     e.preventDefault();
 
-    const url = card.getAttribute("data-src");
-
-    frame.src = url;
+    if (card.dataset.electionOpen) {
+  mostrarEleccio(card.dataset.electionOpen);
+} else {
+  electionSwitcher.classList.add("hidden");
+  frame.src = card.dataset.src;
+}
 
     viewer.classList.remove("hidden");
 

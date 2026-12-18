@@ -100,14 +100,10 @@
       <p>Anàlisi dels resultats acadèmics i la seva evolució</p>
     </a>
     
-    <a
-  href="#dashboard-viewer"
-  class="featured-card"
-  data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM1NjBjYmQtM2UzYy00OGY5LWFlOGYtYjg2NDJmNWZiY2I5IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
->
+   <a href="#dashboard-viewer" class="featured-card" data-election-open="municipals">
   <span class="featured-tag">Nou panell interactiu</span>
-  <h3>Eleccions Generals</h3>
-  <p>Consulta els resultats de les eleccions generals</p>
+  <h3>Eleccions municipals</h3>
+  <p>Consulta les dades prèvies a les eleccions municipals</p>
 </a>
 
 <a
@@ -222,6 +218,18 @@
     </div>
 </div>
 
+<div id="election-switcher" class="election-switcher hidden"
+     role="group" aria-label="Tipus d’eleccions">
+  <button type="button" data-election="municipals" aria-pressed="false"
+    data-src="https://app.powerbi.com/view?r=eyJrIjoiOTE3MjZkNGUtZjJhNy00MDZkLTkxMWEtYWNjZjAzYWZiYTdjIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9">
+    Municipals
+  </button>
+  <button type="button" data-election="generals" aria-pressed="false"
+    data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM1NjBjYmQtM2UzYy00OGY5LWFlOGYtYjg2NDJmNWZiY2I5IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9">
+    Generals
+  </button>
+</div>
+
   <iframe id="dashboard-frame" title="Panell de dades"></iframe>
 
 </div>
@@ -319,13 +327,9 @@
       Observatori de l'Eix de la Riera de Caldes
     </a>
 
-    <a
-    href="#dashboard-viewer"
-    class="link-card"
-    data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM1NjBjYmQtM2UzYy00OGY5LWFlOGYtYjg2NDJmNWZiY2I5IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
-      Resultats electorals
-    </a>
+    <a href="#dashboard-viewer" class="link-card" data-election-open="municipals">
+  Eleccions
+  </a>
 
     <a
       href="https://dibarometre.diba.cat/#/barcelona/40/8260"
