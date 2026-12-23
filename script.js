@@ -279,6 +279,13 @@ function obrirPanell(id, { origen, activador, actualitzarURL = true, desplacar =
 
 function tancarVisor() {
   viewer.classList.add("hidden");
+
+  if (document.fullscreenElement === viewer) {
+  document.exitFullscreen().catch(() => {});
+}
+
+alliberarFonsModal(viewer);
+
   frame.removeAttribute("src");
   frame.style.display = "block";
   rotateMessage.style.display = "none";
@@ -635,3 +642,63 @@ function filtrarPublicacions() {
 publicationFilter.addEventListener("change", filtrarPublicacions);
 
 filtrarPublicacions();
+
+// --- PANTALLA COMPLETA DEL VISOR ---
+
+const fullscreenButton = document.getElementById("viewer-fullscreen");
+let visorEnPantallaCompleta = false;
+let canviantPantallaCompleta = false;
+
+if (typeof viewer.requestFullscreen === "function" && document.fullscreenEnabled) {
+  fullscreenButton.classList.remove("hidden");
+}
+
+fullscreenButton.addEventListener("click", async () => {
+  if (canviantPantallaCompleta || viewer.classList.contains("hidden")) return;
+
+  canviantPantallaCompleta = true;
+  shareStatus.textContent = "";
+
+  try {
+    if (document.fullscreenElement === viewer) {
+      await document.exitFullscreen();
+    } else {
+      await viewer.requestFullscreen({ navigationUI: "hide" });
+    }
+  } catch {
+    shareStatus.textContent =
+      "No s’ha pogut canviar el mode de pantalla en aquest navegador.";
+  } finally {
+    canviantPantallaCompleta = false;
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  const ampliat = document.fullscreenElement === viewer;
+  const etiqueta = ampliat
+    ? "Surt de pantalla completa"
+    : "Pantalla completa";
+
+  fullscreenButton.textContent = ampliat ? "×" : "⛶";
+  fullscreenButton.setAttribute("aria-label", etiqueta);
+  fullscreenButton.title = etiqueta;
+
+  if (ampliat && viewer.classList.contains("hidden")) {
+    document.exitFullscreen().catch(() => {});
+    return;
+  }
+
+  if (ampliat) {
+    bloquejarFonsModal(viewer);
+    fullscreenButton.focus({ preventScroll: true });
+  } else if (visorEnPantallaCompleta) {
+    alliberarFonsModal(viewer);
+
+    if (!viewer.classList.contains("hidden")) {
+      anarAlVisor();
+      fullscreenButton.focus({ preventScroll: true });
+    }
+  }
+
+  visorEnPantallaCompleta = ampliat;
+});

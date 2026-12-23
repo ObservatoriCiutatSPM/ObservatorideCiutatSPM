@@ -1645,3 +1645,53 @@ nav a {
   color: #475569;
   font-size: 14px;
 }
+
+
+.viewer-stage {
+  position: relative;
+}
+
+.viewer-fullscreen {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#dashboard-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+}
+
+#dashboard-viewer:fullscreen .viewer-header {
+  display: none;
+}
+
+#dashboard-viewer:fullscreen .viewer-stage {
+  flex: 1;
+  min-height: 0;
+}
+
+#dashboard-viewer:fullscreen #dashboard-frame {
+  height: 100%;
+  border-radius: 0;
+}
+
+#dashboard-viewer:fullscreen .election-switcher {
+  flex-shrink: 0;
+  margin: 6px;
+}
