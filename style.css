@@ -1656,8 +1656,8 @@ nav a {
   top: 8px;
   right: 8px;
   z-index: 2;
-  width: 22px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   font-size: 18px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -1694,4 +1694,28 @@ nav a {
 #dashboard-viewer:fullscreen .election-switcher {
   flex-shrink: 0;
   margin: 6px;
+}
+
+@media (max-width: 1000px) {
+  #viewer-fullscreen {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1001px) {
+  .viewer-header {
+    position: relative;
+  }
+
+  .viewer-header > #viewer-fullscreen {
+    top: auto;
+    right: 22px;
+    bottom: 16px;
+  }
+
+  .viewer-header > [aria-live="polite"],
+  .viewer-share-status,
+  .viewer-share-fallback {
+    padding-right: 60px;
+  }
 }

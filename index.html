@@ -423,6 +423,14 @@
       <p id="viewer-description" class="viewer-description"></p>
     </div>
 
+     <button
+    type="button"
+    id="viewer-fullscreen"
+    class="viewer-share viewer-fullscreen hidden"
+    aria-label="Pantalla completa"
+    title="Pantalla completa"
+  >⛶</button>
+
     <p id="viewer-share-status" class="viewer-share-status" role="status"></p>
     <div id="viewer-share-fallback" class="viewer-share-fallback hidden">
       <label for="viewer-share-url">Enllaç al panell</label>
@@ -452,14 +460,7 @@
 </div>
 
 <div class="viewer-stage">
-  <button
-    type="button"
-    id="viewer-fullscreen"
-    class="viewer-share viewer-fullscreen hidden"
-    aria-label="Pantalla completa"
-    title="Pantalla completa"
-  >⛶</button>
-
+ 
   <iframe
   id="dashboard-frame"
   title="Panell de dades"

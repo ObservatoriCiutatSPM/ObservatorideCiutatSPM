@@ -675,6 +675,11 @@ fullscreenButton.addEventListener("click", async () => {
 
 document.addEventListener("fullscreenchange", () => {
   const ampliat = document.fullscreenElement === viewer;
+  const destiBoto = ampliat
+  ? frame.parentElement
+  : document.querySelector(".viewer-header");
+
+destiBoto.appendChild(fullscreenButton);
   const etiqueta = ampliat
     ? "Surt de pantalla completa"
     : "Pantalla completa";
