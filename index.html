@@ -36,10 +36,14 @@
     alt="Observatori de Ciutat"
   >
 
+  <a class="hero-explore" href="#ambits-tematics">
+  Explora les dades <span aria-hidden="true">↓</span>
+</a>
+
 </div>
 
-<button type="button" class="prev">‹</button>
-<button type="button" class="next">›</button>
+<button type="button" class="prev" aria-label="Imatge anterior">‹</button>
+<button type="button" class="next" aria-label="Imatge següent">›</button>
 
 
   </div>
@@ -49,34 +53,39 @@
 
 <!-- KPI: actualitza els valors aquí. Comprova el període de cada dada abans de publicar. -->
 <section class="kpi-container" aria-label="Indicadors de ciutat">
-  <dl class="kpi-grid">
-    <div class="kpi-item">
-      <dt>Habitants</dt>
-      <dd>26.130</dd>
-    </div>
-    <div class="kpi-item">
-      <dt>Empreses</dt>
-      <dd>897</dd>
-    </div>
-    <div class="kpi-item">
-      <dt>Llocs de treball</dt>
-      <dd>18.485</dd>
-    </div>
-    <div class="kpi-item">
-      <dt>Taxa d’atur</dt>
-      <dd>8,2 %</dd>
-    </div>
-    <div class="kpi-item">
-      <dt>Renda mitjana</dt>
-      <dd>15.657 €</dd>
-    </div>
-  </dl>
+ <dl class="kpi-grid">
+  <div class="kpi-item">
+    <dt>Habitants</dt>
+    <dd>26.130 <time class="kpi-period" datetime="2025-01">gen. 2025</time></dd>
+  </div>
+
+  <div class="kpi-item">
+    <dt>Empreses</dt>
+    <dd>897 <span class="kpi-period">3T 2026</span></dd>
+  </div>
+
+  <div class="kpi-item">
+    <dt>Llocs de treball</dt>
+    <dd>18.485 <span class="kpi-period">3T 2026</span></dd>
+  </div>
+
+  <div class="kpi-item">
+    <dt>Taxa d’atur</dt>
+    <dd>8,2&nbsp;% <time class="kpi-period" datetime="2026-11">nov. 2026</time></dd>
+  </div>
+
+  <div class="kpi-item">
+    <dt>Renda mitjana</dt>
+    <dd>15.657&nbsp;€ <time class="kpi-period" datetime="2023">2023</time></dd>
+  </div>
+</dl>
 </section>
 
 
 <!-- PUBLICACIONS DESTACADES -->
 
-<section class="featured-publications">
+<section class="featured-publications" id="publicacions-destacades"
+         data-viewer-origin="Torna als destacats" tabindex="-1">
 
   <h2>Publicacions destacades</h2>
 
@@ -100,17 +109,17 @@
       <p>Anàlisi dels resultats acadèmics i la seva evolució</p>
     </a>
     
-   <a href="#dashboard-viewer" class="featured-card" data-election-open="municipals">
+   <a href="#panell-eleccions-municipals" class="featured-card" data-election-open="municipals" data-panel="eleccions-municipals">
   <span class="featured-tag">Nou panell interactiu</span>
   <h3>Eleccions municipals</h3>
   <p>Consulta les dades prèvies a les eleccions municipals</p>
 </a>
 
 <a
-  href="#dashboard-viewer"
+  href="#panell-rendiment-comptes"
   class="featured-card"
   data-src="https://app.powerbi.com/view?r=eyJrIjoiOTM1OWIyNzgtYjU2Ny00MzJmLTg0MDEtNjY0MzVhODVjZjUxIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
->
+ data-panel="rendiment-comptes">
   <span class="featured-tag">Nou panell interactiu</span>
   <h3>Rendiment de comptes · Exercici 2025</h3>
   <p>Sistema de recollida d'indicadors de seguiment de l'activitat de l'ajuntament</p>
@@ -118,84 +127,253 @@
 
   </div>
 
+  <!-- ARXIU: afegeix aquí les publicacions que vulguis conservar. -->
+  <details id="publication-archive" class="publication-archive">
+    <summary>
+      <span class="archive-label-closed">Totes les publicacions</span>
+      <span class="archive-label-open">Amaga les publicacions</span>
+    </summary>
+
+    <section id="arxiu-publicacions" class="publication-content"
+             data-viewer-origin="Torna a les publicacions" tabindex="-1"
+             aria-labelledby="publication-heading">
+      <h3 id="publication-heading" class="publication-heading">Totes les publicacions</h3>
+      <p class="publication-intro">Informes, panells i avisos d’actualització de l’Observatori de Ciutat.</p>
+
+      <!-- data-publicacio: data de publicació en format AAAA-MM-DD o AAAA-MM.
+           Deixa-la buida si no es coneix; data-periode indica el mes de les dades.
+           data-tipus="actualitzacio" identifica un avís d'actualització d'un panell. -->
+      <ul id="publication-list" class="publication-list">
+        <li class="publication-item" data-publication="eso-batxillerat" data-publicacio="2026-09" data-tipus="informe">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Resultats_avaluacio_ESO-BATX.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Resultats d&#x27;avaluació de l&#x27;ESO i Batxillerat (Curs 2024/25)</h4>
+              <p class="publication-description">Anàlisi dels resultats acadèmics i la seva evolució</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                <span>Curs 2024/25</span>
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="eleccions-municipals" data-publicacio="2026-12" data-tipus="panell">
+          <a href="#panell-eleccions-municipals" class="publication-link" data-panel="eleccions-municipals" data-election-open="municipals">
+            <div>
+              <h4 class="publication-title" data-panel-title>Eleccions municipals</h4>
+              <p class="publication-description">Consulta les dades prèvies a les eleccions municipals</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                <span>Dades prèvies</span>
+              </div>
+            </div>
+            <span class="publication-format">Panell interactiu</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="rendiment-comptes" data-publicacio="2026-10" data-tipus="panell">
+          <a href="#panell-rendiment-comptes" class="publication-link" data-panel="rendiment-comptes" data-src="https://app.powerbi.com/view?r=eyJrIjoiOTM1OWIyNzgtYjU2Ny00MzJmLTg0MDEtNjY0MzVhODVjZjUxIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9">
+            <div>
+              <h4 class="publication-title" data-panel-title>Rendiment de comptes · Exercici 2025</h4>
+              <p class="publication-description">Sistema de recollida d&#x27;indicadors de seguiment de l&#x27;activitat de l&#x27;ajuntament</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                <span>Exercici 2025</span>
+              </div>
+            </div>
+            <span class="publication-format">Panell interactiu</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="eleccions-generals" data-publicacio="2026-10" data-tipus="panell">
+          <a href="#panell-eleccions-generals" class="publication-link" data-panel="eleccions-generals" data-election-open="generals">
+            <div>
+              <h4 class="publication-title" data-panel-title>Eleccions generals</h4>
+              <p class="publication-description">Consulta els resultats de les eleccions generals.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">Panell interactiu</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="consum-residus-actualitzacio" data-publicacio="2026-10" data-tipus="actualitzacio">
+          <a href="#panell-consum-i-residus" class="publication-link" data-panel="consum-i-residus">
+            <div>
+              <h4 class="publication-title" data-panel-title>El panell de consum incorpora dades de residus</h4>
+              <p class="publication-description">Consulta el nou apartat de residus al panell de consum.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                <span class="publication-kind">Actualització del panell</span>
+              </div>
+            </div>
+            <span class="publication-format">Panell interactiu</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-05" data-publicacio="" data-tipus="informe" data-periode="2026-05">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Maig_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-06" data-publicacio="" data-tipus="informe" data-periode="2026-06">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Juny_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-08" data-publicacio="" data-tipus="informe" data-periode="2026-08">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Agost_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-09" data-publicacio="" data-tipus="informe" data-periode="2026-09">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Setembre_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-10" data-publicacio="" data-tipus="informe" data-periode="2026-10">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Octubre_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+        <li class="publication-item" data-publication="atur-contractacio-2026-11" data-publicacio="" data-tipus="informe" data-periode="2026-11">
+          <a href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_-_Novembre_2026.pdf" class="publication-link">
+            <div>
+              <h4 class="publication-title" data-panel-title>Atur i contractació</h4>
+              <p class="publication-description">Informe mensual del mercat laboral de Santa Perpètua de Mogoda.</p>
+              <div class="publication-meta">
+                <time class="publication-date" hidden></time>
+                
+              </div>
+            </div>
+            <span class="publication-format">PDF</span>
+          </a>
+        </li>
+      </ul>
+
+      <a id="publication-close" class="publication-close" href="#publicacions-destacades">
+        ← Torna als destacats
+      </a>
+    </section>
+  </details>
+
 </section>
 
 
 <!-- ÀMBITS TEMÀTICS -->
 
-<section class="dashboards">
+<section class="dashboards" id="ambits-tematics"
+         data-viewer-origin="Torna als àmbits" tabindex="-1">
 
   <h2 class="section-title">Àmbits temàtics</h2>
 
   <section class="cards">
 
-    <a
+    <a href="#panell-demografia"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiZTBkNTMxMWEtNTYzOC00NjA4LWFiMjMtMTQxM2UyMjkzNTZhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="demografia">
       <img src="images/Demografia.png" alt="Demografia">
       <h3>Demografia</h3>
       <p>Estructura i evolució de la població</p>
     </a>
 
-    <a
+    <a href="#panell-mercat-laboral"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiOGY5YzYzMTktZGEzNy00NjVkLTg1YTMtMjIzNTY3ZWEzMTcyIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="mercat-laboral">
       <img src="images/Mercat laboral.png" alt="Mercat laboral">
       <h3>Mercat laboral</h3>
       <p>Evolució de l'atur i la contractació</p>
     </a>
 
-    <a
+    <a href="#panell-activitat-empresarial"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiNmI4YjdkOWEtZDRhMi00MTU4LTk1ZDEtNjRmNzA5OTJlYjNhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="activitat-empresarial">
       <img src="images/Activitat empresarial.png" alt="Activitat empresarial">
       <h3>Activitat empresarial</h3>
       <p>Teixit empresarial i creació d'empreses</p>
     </a>
 
-    <a
+    <a href="#panell-educacio"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiZTA4NTIwMmEtMGU3My00OTUxLWI1M2MtNGU1ZTcxZTViZTM1IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="educacio">
       <img src="images/Educació.png" alt="Educació">
       <h3>Educació</h3>
       <p>Centres educatius, alumnes matriculats, mobilitat i avaluació</p>
     </a>
 
-    <a
+    <a href="#panell-mobilitat"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiYjhjOTcwOWMtZTc0OS00ZGVhLWEyMzAtYjZlMmM4YzIxMzNhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="mobilitat">
       <img src="images/Mobilitat.png" alt="Mobilitat">
       <h3>Mobilitat</h3>
       <p>Parc de vehicles i serveis relacionats</p>
     </a>
 
-    <a
+    <a href="#panell-habitatge"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiOTQ1NmQyOTctMWIwYi00MDJiLThjZDAtOTQwYWY3NzA2MzYxIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="habitatge">
       <img src="images/Habitatge.png" alt="Habitatge">
       <h3>Habitatge</h3>
       <p>Parc d'habitatges, mercat immobiliari i construcció</p>
     </a>
 
-    <a
+    <a href="#panell-economia"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiYWNlZTFiYmUtOTMwMC00NTczLTk5M2YtYjI3ZDkxODE4MGExIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="economia">
       <img src="images/Economia.png" alt="Economia">
       <h3>Economia</h3>
       <p>Context macroeconòmic, renda, distribució i desigualtat</p>
     </a>
 
-    <a
+    <a href="#panell-consum-i-residus"
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiN2Q3MmU0YzktODVmMi00ZWZkLWIwNTItMWYyNzA3MTIxNjI4IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
-    >
+     data-panel="consum-i-residus">
       <img src="images/Consum.png" alt="Consum">
       <h3>Consum i residus</h3>
       <p>Consum d'aigua, energia i generació de residus</p>
@@ -208,13 +386,37 @@
 
 <!-- VISOR POWER BI -->
 
-<div id="dashboard-viewer" class="viewer hidden">
+<div id="dashboard-viewer" class="viewer hidden" role="region" aria-labelledby="viewer-title">
+
+  <div class="viewer-header">
+    <div class="viewer-actions">
+      <a id="viewer-back" class="viewer-back" href="#ambits-tematics">
+        <span aria-hidden="true">←</span>
+        <span id="viewer-back-label">Torna als àmbits</span>
+      </a>
+      <button id="viewer-share" class="viewer-share" type="button">
+        Comparteix
+      </button>
+    </div>
+
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="viewer-title" tabindex="-1">Panell de dades</h2>
+      <p id="viewer-description" class="viewer-description"></p>
+    </div>
+
+    <p id="viewer-share-status" class="viewer-share-status" role="status"></p>
+    <div id="viewer-share-fallback" class="viewer-share-fallback hidden">
+      <label for="viewer-share-url">Enllaç al panell</label>
+      <input id="viewer-share-url" class="viewer-share-url" type="url" readonly>
+    </div>
+  </div>
 
 <div id="rotate-message">
-    <div>
-        <div class="rotate-icon">↻</div>
-        <p><strong>Gira la pantalla</strong></p>
-        <span>per consultar el panell de dades</span>
+    <div role="dialog" aria-modal="true" aria-labelledby="rotate-title" aria-describedby="rotate-description">
+        <div class="rotate-icon" aria-hidden="true">↻</div>
+        <p id="rotate-title"><strong>Gira la pantalla</strong></p>
+        <span id="rotate-description">per consultar el panell de dades</span>
+        <button type="button" id="rotate-cancel">Torna enrere</button>
     </div>
 </div>
 
@@ -258,7 +460,8 @@
 
 <!-- TAMBÉ ET POT INTERESSAR -->
 
-<section class="links">
+<section class="links" id="enllacos-interes"
+         data-viewer-origin="Torna als enllaços" tabindex="-1">
 
   <h2>També et pot interessar</h2>
 
@@ -327,9 +530,9 @@
       Observatori de l'Eix de la Riera de Caldes
     </a>
 
-    <a href="#dashboard-viewer" class="link-card" data-election-open="municipals">
-  Eleccions
-  </a>
+    <a href="#panell-eleccions-municipals" class="link-card" data-election-open="municipals" data-panel="eleccions-municipals">
+    Eleccions
+    </a>
 
     <a
       href="https://dibarometre.diba.cat/#/barcelona/40/8260"
@@ -492,7 +695,7 @@
 
   <div class="legal-modal-overlay"></div>
 
-  <div class="legal-modal-content" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+  <div class="legal-modal-content" role="dialog" aria-modal="true" aria-label="Informació legal">
 
     <button
       type="button"
