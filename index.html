@@ -95,7 +95,7 @@
       href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Atur_i_contractacio_Darrer_informe.pdf"
       class="featured-card"
     >
-      <span class="featured-tag">Actualització mensual</span>
+      <span class="featured-tag">Actualització mensual · PDF</span>
       <h3>Mercat laboral</h3>
       <p>Evolució de l'atur i la contractació</p>
     </a>
@@ -104,7 +104,7 @@
       href="https://santaperpetuademogoda.webmunicipal.diba.cat/media/repository/ObservatoriCiutat/Resultats_avaluacio_ESO-BATX.pdf"
       class="featured-card"
     >
-      <span class="featured-tag">Informe temàtic</span>
+      <span class="featured-tag">Informe temàtic · PDF</span>
       <h3>Resultats d'avaluació de l'ESO i Batxillerat (Curs 2024/25)</h3>
       <p>Anàlisi dels resultats acadèmics i la seva evolució</p>
     </a>
@@ -139,6 +139,25 @@
              aria-labelledby="publication-heading">
       <h3 id="publication-heading" class="publication-heading">Totes les publicacions</h3>
       <p class="publication-intro">Informes, panells i avisos d’actualització de l’Observatori de Ciutat.</p>
+
+<div class="publication-filters">
+  <label for="publication-filter">Mostra:</label>
+
+  <select id="publication-filter">
+    <option value="totes">Totes</option>
+    <option value="informe">Informes</option>
+    <option value="panell">Panells</option>
+    <option value="actualitzacio">Actualitzacions</option>
+  </select>
+</div>
+
+<p
+  id="publication-filter-status"
+  class="publication-filter-status"
+  role="status"
+></p>
+
+
 
       <!-- data-publicacio: data de publicació en format AAAA-MM-DD o AAAA-MM.
            Deixa-la buida si no es coneix; data-periode indica el mes de les dades.
@@ -311,7 +330,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiZTBkNTMxMWEtNTYzOC00NjA4LWFiMjMtMTQxM2UyMjkzNTZhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="demografia">
-      <img src="images/Demografia.png" alt="Demografia">
+      <img src="images/Demografia.png" alt="Demografia" loading="lazy" >
       <h3>Demografia</h3>
       <p>Estructura i evolució de la població</p>
     </a>
@@ -320,7 +339,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiOGY5YzYzMTktZGEzNy00NjVkLTg1YTMtMjIzNTY3ZWEzMTcyIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="mercat-laboral">
-      <img src="images/Mercat laboral.png" alt="Mercat laboral">
+      <img src="images/Mercat laboral.png" alt="Mercat laboral" loading="lazy">
       <h3>Mercat laboral</h3>
       <p>Evolució de l'atur i la contractació</p>
     </a>
@@ -329,7 +348,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiNmI4YjdkOWEtZDRhMi00MTU4LTk1ZDEtNjRmNzA5OTJlYjNhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="activitat-empresarial">
-      <img src="images/Activitat empresarial.png" alt="Activitat empresarial">
+      <img src="images/Activitat empresarial.png" alt="Activitat empresarial" loading="lazy">
       <h3>Activitat empresarial</h3>
       <p>Teixit empresarial i creació d'empreses</p>
     </a>
@@ -338,7 +357,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiZTA4NTIwMmEtMGU3My00OTUxLWI1M2MtNGU1ZTcxZTViZTM1IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="educacio">
-      <img src="images/Educació.png" alt="Educació">
+      <img src="images/Educació.png" alt="Educació" loading="lazy">
       <h3>Educació</h3>
       <p>Centres educatius, alumnes matriculats, mobilitat i avaluació</p>
     </a>
@@ -347,7 +366,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiYjhjOTcwOWMtZTc0OS00ZGVhLWEyMzAtYjZlMmM4YzIxMzNhIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="mobilitat">
-      <img src="images/Mobilitat.png" alt="Mobilitat">
+      <img src="images/Mobilitat.png" alt="Mobilitat" loading="lazy">
       <h3>Mobilitat</h3>
       <p>Parc de vehicles i serveis relacionats</p>
     </a>
@@ -356,7 +375,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiOTQ1NmQyOTctMWIwYi00MDJiLThjZDAtOTQwYWY3NzA2MzYxIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="habitatge">
-      <img src="images/Habitatge.png" alt="Habitatge">
+      <img src="images/Habitatge.png" alt="Habitatge" loading="lazy">
       <h3>Habitatge</h3>
       <p>Parc d'habitatges, mercat immobiliari i construcció</p>
     </a>
@@ -365,7 +384,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiYWNlZTFiYmUtOTMwMC00NTczLTk5M2YtYjI3ZDkxODE4MGExIiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="economia">
-      <img src="images/Economia.png" alt="Economia">
+      <img src="images/Economia.png" alt="Economia" loading="lazy">
       <h3>Economia</h3>
       <p>Context macroeconòmic, renda, distribució i desigualtat</p>
     </a>
@@ -374,7 +393,7 @@
       class="card"
       data-src="https://app.powerbi.com/view?r=eyJrIjoiN2Q3MmU0YzktODVmMi00ZWZkLWIwNTItMWYyNzA3MTIxNjI4IiwidCI6ImIxMWFkNmQwLTYzMmItNGU1OC05ZTU4LTZkMTU4N2ZiMjE4ZiIsImMiOjl9"
      data-panel="consum-i-residus">
-      <img src="images/Consum.png" alt="Consum">
+      <img src="images/Consum.png" alt="Consum" loading="lazy">
       <h3>Consum i residus</h3>
       <p>Consum d'aigua, energia i generació de residus</p>
     </a>
@@ -432,7 +451,12 @@
   </button>
 </div>
 
-  <iframe id="dashboard-frame" title="Panell de dades"></iframe>
+  <iframe
+  id="dashboard-frame"
+  title="Panell de dades"
+  allow="fullscreen"
+  allowfullscreen
+></iframe>
 
 </div>
 

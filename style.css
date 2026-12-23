@@ -67,11 +67,11 @@ nav a {
 }
 
 .hero-slider::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.05);
-  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.40),
+    rgba(0, 0, 0, 0.20)
+  );
 }
 
 .hero-slider button {
@@ -428,15 +428,15 @@ nav a {
 
 .link-card {
   display: block;
-  padding: 20px;
+  padding: 10px;
   background: white;
   border-radius: 12px;
   text-decoration: none;
   color: #0f172a;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: 0.2s;
-  border-left: 4px solid #0f172a;
-  border-top: 4px solid #0f172a;
+  border-left: 2px solid #0f172a;
+  border-top: 2px solid #0f172a;
 }
 
 .link-card:hover {
@@ -1618,4 +1618,30 @@ nav a {
   .featured-card:hover {
     transform: none;
   }
+}
+
+.publication-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.publication-filters select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.publication-filter-status {
+  margin: 8px 0 0;
+  color: #475569;
+  font-size: 14px;
 }

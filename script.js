@@ -219,10 +219,19 @@ function actualitzarOrientacio() {
 }
 
 function anarAlVisor() {
-  if (esMobil() && esVertical()) return;
+  const mobil = esMobil();
 
-  viewerTitle.focus({ preventScroll: true });
-  viewer.scrollIntoView({ behavior: comportamentScroll(), block: "start" });
+  if (mobil && esVertical()) return;
+
+  const destiScroll = mobil ? frame : viewer;
+  const destiFocus = mobil ? frame : viewerTitle;
+
+  destiFocus.focus({ preventScroll: true });
+
+  destiScroll.scrollIntoView({
+    behavior: comportamentScroll(),
+    block: "start"
+  });
 }
 
 function actualitzarAdreca(fragment, substituir = false) {
@@ -599,3 +608,30 @@ legalModalOverlay.addEventListener("click", tancarLegal);
 document.addEventListener("keydown", teclatLegal);
 legalFrame.addEventListener("load", connectarTeclatLegal);
 connectarTeclatLegal();
+
+
+// --- FILTRE DE PUBLICACIONS ---
+
+const publicationFilter = document.getElementById("publication-filter");
+const publicationFilterStatus = document.getElementById("publication-filter-status");
+
+function filtrarPublicacions() {
+  const tipus = publicationFilter.value;
+  let visibles = 0;
+
+  Array.from(publicationList.children).forEach((item) => {
+    const mostrar = tipus === "totes" || item.dataset.tipus === tipus;
+
+    item.hidden = !mostrar;
+
+    if (mostrar) visibles++;
+  });
+
+  publicationFilterStatus.textContent = visibles === 0
+    ? "No hi ha publicacions d’aquest tipus."
+    : `${visibles} ${visibles === 1 ? "resultat" : "resultats"}`;
+}
+
+publicationFilter.addEventListener("change", filtrarPublicacions);
+
+filtrarPublicacions();
